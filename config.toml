@@ -1,0 +1,48 @@
+# PID 控制器配置文件
+
+[server]
+host = "127.0.0.1"
+port = 8080
+
+# TLS (可选)
+# [server.tls]
+# cert_path = "certs/server.crt"
+# key_path = "certs/server.key"
+
+[persist]
+enable = true
+interval_ticks = 100
+double_write = true
+mmap_dir = "~/.local/share/pid-controller/state"
+
+[auth]
+enable = false
+jwt_secret = "change-me-in-production"
+access_token_ttl_secs = 900       # 15 min
+refresh_token_ttl_days = 7
+rate_limit_per_second = 100
+
+[wasm]
+memory_limit_mb = 64
+timeout_ms = 5000
+
+# 示例通道配置
+# [[channels]]
+# id = 1
+# name = "温度控制"
+# enable = true
+# safe_position = 0.0
+#
+# [channels.pid_params]
+# kp = 2.0
+# ti = 10.0
+# td = 0.5
+# derivative_filter = 0.1
+# output_min = 0.0
+# output_max = 100.0
+# sample_time = 0.001
+# anti_windup = "Clamping"
+#
+# [channels.protocol]
+# plugin_type = "modbus_tcp"
+# connection_string = "192.168.1.100:502"

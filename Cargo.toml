@@ -1,0 +1,63 @@
+[package]
+name = "pid-controller"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "工业级 PID 控制软件框架 — 主程序"
+
+[[bin]]
+name = "pid-controller"
+path = "src/main.rs"
+
+[dependencies]
+pid-core = { path = "crates/pid-core" }
+pid-scheduler = { path = "crates/pid-scheduler" }
+pid-api = { path = "crates/pid-api" }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/pid-core",
+    "crates/pid-scheduler",
+    "crates/pid-api",
+    "crates/pid-simulator",
+    "crates/pid-bench",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/your-org/pid-controller"
+
+[workspace.dependencies]
+tokio = { version = "1.38", features = ["full"] }
+axum = { version = "0.7.5", features = ["ws", "json"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+arc-swap = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+criterion = { version = "0.5", features = ["html_reports"] }
+fastrand = "2"
+toml = "0.8"
+metrics = "0.22"
+metrics-exporter-prometheus = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
